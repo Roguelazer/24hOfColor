@@ -3,9 +3,9 @@
   "shortName": "24hOfColor",
   "longName": "24 Hours of Color",
   "companyName": "roguelazer",
-  "versionLabel": "0.1",
+  "versionLabel": "0.2",
   "sdkVersion": "3",
-  "targetPlatforms": ["aplite", "basalt", "chalk"],
+  "flexible": true,
   "enableMultiJS": true,
   "projectType": "native",
   "watchapp": {

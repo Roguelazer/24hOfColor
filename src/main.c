@@ -78,11 +78,12 @@ void update_window_color()
 		GColorArmyGreen,
 	};
 
-	int array_offset = rand() % sizeof(colors);
+	int r = rand() + 3;
+	int array_offset = r % sizeof(colors);
 	s_background_color = COLOR_FALLBACK(colors[array_offset], GColorWhite);
 	window_set_background_color(s_main_window, s_background_color);
 
-	APP_LOG(APP_LOG_LEVEL_DEBUG, "setting window color to %d, %d, %d", s_background_color.r, s_background_color.g, s_background_color.b);
+	APP_LOG(APP_LOG_LEVEL_DEBUG, "setting window color to %d, %d, %d (%d/%d)", s_background_color.r, s_background_color.g, s_background_color.b, r, sizeof(colors));
 
 	s_complementary_color = COLOR_FALLBACK(complementary_colors[array_offset], GColorBlack);
 }
@@ -90,7 +91,7 @@ void update_window_color()
 void draw_face_layer(Layer* l, GContext* ctx)
 {
 	GColor foreground_color = gcolor_legible_over(s_background_color);
-	GRect bounds = layer_get_frame(l);
+	GRect bounds = layer_get_bounds(l);
 	GPoint center = GPoint(bounds.size.w / 2, bounds.size.h / 2);
 	int height = bounds.size.h - 2;
 	int width = bounds.size.w - 2;
@@ -110,9 +111,9 @@ void draw_face_layer(Layer* l, GContext* ctx)
 	zero_box.origin.y = height - 20;
 	graphics_draw_text(ctx, "0", s_time_font, zero_box, GTextOverflowModeFill, GTextAlignmentCenter, NULL);
 	zero_box.origin.y = height / 2 - 12;
-	zero_box.origin.x = 2;
+	zero_box.origin.x = 6;
 	graphics_draw_text(ctx, "6", s_time_font, zero_box, GTextOverflowModeFill, GTextAlignmentLeft, NULL);
-	zero_box.origin.x = width / 2 - 10;
+	zero_box.origin.x = width / 2 - 16;
 	zero_box.origin.y = 0;
 	graphics_draw_text(ctx, "12", s_time_font, zero_box, GTextOverflowModeFill, GTextAlignmentCenter, NULL);
 	zero_box.origin.y = height / 2 - 10;
@@ -120,7 +121,7 @@ void draw_face_layer(Layer* l, GContext* ctx)
 	graphics_draw_text(ctx, "18", s_time_font, zero_box, GTextOverflowModeFill, GTextAlignmentRight, NULL);
 
 	graphics_context_set_fill_color(ctx, s_complementary_color);
-	int circle_inset = PBL_IF_ROUND_ELSE(6, 2);
+	int circle_inset = PBL_IF_ROUND_ELSE(12, 2);
 	int circle_radius = MIN(width / 2 - circle_inset, height / 2 - circle_inset);
 	for (int i = 0; i < 24; ++i) {
 		if (i % 6 == 0) {
@@ -193,6 +194,7 @@ void draw_hand_layer(Layer* l, GContext* ctx)
 
 	graphics_draw_line(ctx, sm_start, sm_end);
 }
+
 
 static void main_window_load(Window *window)
 {
